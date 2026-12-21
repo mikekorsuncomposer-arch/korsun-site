@@ -1,0 +1,21 @@
+:root{color-scheme:dark;--ink:#0b100f;--brass:#d8aa79;--hair:#d6c2a038}
+body,header,footer{background:var(--ink);color:#f3ecdf}header{border-color:var(--hair)}
+.hero{background:radial-gradient(ellipse at 33% 78%,#20332c,transparent 61%),#0b100f}
+.hero figure img{filter:sepia(.26) saturate(.84) contrast(1.13) brightness(.77)}
+.hero figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0e1814b0,transparent 31%),linear-gradient(0deg,#0b100f,transparent 24%,transparent 78%,#0b100f50)}
+.hero figure{mask-image:linear-gradient(to right,transparent,#000 23%)}
+.hero small,small,.tag,.row span,.dark small,.contact small{color:var(--brass)}
+.pill{border-color:#c69365a8}.fill{background:#e1bb90;color:#121611}
+#music{background:linear-gradient(#0b100f,#101613);position:relative}
+.row,.services,.player{border-color:var(--hair)}
+.row strong,.play{display:grid;place-items:center;border-color:#bd9066;color:#ebc598}
+.row:hover,.row.current{opacity:1;color:#efc493;background:linear-gradient(90deg,transparent,#ac774528,transparent)}
+.row.current strong,.play.current{background:#e3bb90;color:#111813}
+.dark{background:radial-gradient(ellipse at 22% 35%,#704028,#2d1d15 45%,#16130f 88%);border-block:1px solid var(--hair)}
+.dark img{border:1px solid var(--hair)}
+#about{background:#101a17}#about img{filter:sepia(.36) brightness(.8)}
+.split p,.services p{color:#d2cbc0}
+.contact{background:linear-gradient(90deg,#090c0bf7 0%,#10130fda 37%,transparent 92%),linear-gradient(0deg,#080b0bd9,transparent 48%,#07080773),url(img/portrait-sea.jpg) center 63% / cover;text-align:left;padding-block:10vw}
+.contact h2{max-width:9em;text-wrap:balance;margin-bottom:32px}
+footer{border-top:1px solid var(--hair)}
+@media(max-width:760px){.hero figure{mask-image:linear-gradient(transparent,#000 16%)}.hero figure:after{background:linear-gradient(0deg,#0b100f,transparent 30%)}.contact{padding-top:60vw;padding-bottom:54px;background:linear-gradient(0deg,#090e0c 40%,transparent 80%,#0b100f 100%),url(img/portrait-sea.jpg) center -32vw / 155% auto no-repeat}.contact h2{font-size:11vw}nav.open{background:#101612}}
