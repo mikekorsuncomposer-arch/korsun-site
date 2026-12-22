@@ -250,6 +250,19 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
   html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}.frame img{transform:none}
 }
+.reel{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#040908;border:1px solid var(--hair2);box-shadow:0 40px 90px #0009}
+.reel video{width:100%;height:100%;display:block;object-fit:cover;background:#040908}
+.reel-go{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(0deg,#040908aa,#04090822 55%);color:var(--brass);cursor:pointer;border:0;width:100%;transition:opacity .4s var(--ease)}
+.reel-go span{display:grid;place-items:center;width:clamp(68px,7vw,104px);aspect-ratio:1;border-radius:50%;border:1px solid var(--brass);background:#04090899;transition:background .3s,color .3s}
+.reel-go:hover span{background:var(--brass);color:#14100B}.reel-go svg{width:26px;height:26px;pointer-events:none}
+.reel.on .reel-go{opacity:0;pointer-events:none}
+.chap{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--hair)}
+.chap button{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:18px 16px 18px 0;border:0;border-bottom:1px solid var(--hair);background:none;color:var(--ink);cursor:pointer;min-width:0}
+.chap small{display:block;font:400 12px var(--sans);letter-spacing:.06em;color:var(--dim);font-variant-numeric:tabular-nums}
+.chap b{display:block;font:500 21px/1.25 var(--serif);margin:3px 0 2px}.chap em{font:300 13px/1.4 var(--sans);color:var(--muted)}
+.chap button:hover b,.chap .now b,.chap .now small{color:var(--brass)}
+@media(max-width:760px){.chap{grid-template-columns:1fr 1fr}.chap b{font-size:19px}.reel{margin:0 -3%;border-radius:10px}}
+.addr{margin:22px 0 0;font:400 clamp(22px,2vw,30px) var(--serif)}.addr a{border-bottom:1px solid #D6B07C55}
 </style>
 </head>
 <body class="no-js">
@@ -262,7 +275,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
 <header id="hdr">
   <a href="#top" aria-label="KORSUN, back to top"><img class="logo" src="forest/img/KORSUN-Classic.svg" alt="KORSUN"></a>
   <nav id="nav" aria-label="Main">
-    <a href="#services">Services</a><a href="#orchestration">Orchestration</a><a href="#work">Work</a><a href="#listen">Listen</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#showreel">Showreel</a><a href="#services">Services</a><a href="#orchestration">Orchestration</a><a href="#work">Work</a><a href="#listen">Listen</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <div class="hdr-r">
     <div class="langs" aria-label="Language"><a href="/" hreflang="en" aria-current="true">EN</a><a href="/ru/" hreflang="ru" lang="ru">RU</a></div>
@@ -279,7 +292,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
   <p class="lead rv" style="--i:2">Expressive scores for film, games and trailers, orchestration for any ensemble, and original releases. Written by a performer who has lived on the concert stage for twenty years.</p>
   <div class="actions rv" style="--i:3">
     <a class="btn solid" href="#contact">Discuss your project <svg><use href="#arrow"/></svg></a>
-    <a class="link" href="#listen">Listen to the music <svg viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+    <a class="link" href="#showreel">Watch the showreel <svg viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
   </div>
   <div class="console rv" style="--i:4" role="group" aria-label="Audio player">
     <button class="round" id="master" aria-label="Play Arctic"><svg><use href="#play"/></svg></button>
@@ -295,6 +308,18 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
     <div class="rv" style="--i:4"><b>2020</b><span>first trailer album with Amadea Music Productions</span></div>
   </div>
   <p class="publishers rv" style="--i:5">Published by <em>Amadea Music Productions</em> · Writing for <em>Atom Music Audio</em></p>
+</section>
+
+<section class="band" id="showreel">
+  <div class="head">
+    <div><span class="kicker rv">Showreel</span><h2 class="rv" style="--i:1">Four minutes, <i>eight</i> stories</h2></div>
+    <p class="lead rv" style="--i:2">Orchestra, advertising, documentary, games and mandolin. Choose a title to jump straight to that piece.</p>
+  </div>
+  <div class="reel rv" id="reel">
+    <video id="reelv" preload="none" playsinline controlsList="nodownload" poster="forest/img/showreel.webp"><source src="video/korsun-showreel-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="video/korsun-showreel.mp4" type="video/mp4"></video>
+    <button class="reel-go" aria-label="Play the showreel"><span><svg><use href="#play"/></svg></span></button>
+  </div>
+  <div class="chap rv" id="chap" style="--i:1"><button data-t="3.6"><small>0:03</small><b>Piano to Orchestra</b><em>Orchestration</em></button><button data-t="23.2"><small>0:23</small><b>Chamber Strings</b><em>For advertising</em></button><button data-t="45.8"><small>0:45</small><b>Arctic</b><em>Documentary score</em></button><button data-t="77.6"><small>1:17</small><b>Underskin</b><em>Game score</em></button><button data-t="105.4"><small>1:45</small><b>Drama</b><em>Dramatic score</em></button><button data-t="141.7"><small>2:21</small><b>Wintertale</b><em>Mandolin · Silent Soul</em></button><button data-t="171.5"><small>2:51</small><b>From the Depths</b><em>Mandolin</em></button><button data-t="200.3"><small>3:20</small><b>Flowers</b><em>Film underscore</em></button></div>
 </section>
 
 <section class="band to-forest" id="services">
@@ -410,6 +435,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
       <h2 class="rv" style="--i:1">Let’s make it <i>sound</i></h2>
       <p class="lead rv" style="--i:2;margin-top:24px">Tell me about your project. A short brief is enough to start, and the first sketch follows within days.</p>
       <div class="actions rv" style="--i:3"><a class="btn solid" id="mail" href="#contact">Write an email <svg><use href="#arrow"/></svg></a><a class="link" href="https://www.instagram.com/mikekorsun" target="_blank" rel="noopener">Instagram <svg><use href="#arrow"/></svg></a></div>
+      <p class="addr rv" style="--i:4"><a id="addr" href="#contact"></a></p>
       <p class="reply rv" style="--i:4">I reply within one working day.</p>
     </div>
     <div class="brief rv" style="--i:2">
@@ -448,6 +474,15 @@ m.onplay=m.onpause=m.onended=render
 m.ontimeupdate=()=>{const p=m.duration?m.currentTime/m.duration:0;$('#time').textContent=fmt(m.currentTime);$('#wave input').value=p*1000;const lim=Math.round(p*bars.length);bars.forEach((b,k)=>b.classList.toggle('on',k<lim))}
 $('#wave input').oninput=e=>{if(m.duration)m.currentTime=m.duration*e.target.value/1000}
 render()
+// showreel
+const rv=$('#reelv'),rb=$('#reel');rv.oncontextmenu=e=>e.preventDefault()
+function reel(t){const go=()=>{if(t!=null)rv.currentTime=t};rb.classList.add('on');rv.controls=true;m.pause();if(rv.readyState>0)go();else rv.addEventListener('loadedmetadata',go,{once:true});rv.play().catch(()=>{})}
+$('.reel-go').onclick=()=>reel()
+all('#chap button').forEach(b=>b.onclick=()=>{reel(+b.dataset.t);rb.scrollIntoView({behavior:'smooth',block:'center'})})
+rv.onplay=()=>m.pause();m.addEventListener('play',()=>rv.pause())
+rv.ontimeupdate=()=>{let c=-1;const bs=all('#chap button');bs.forEach((b,n)=>{if(rv.currentTime>=+b.dataset.t-.1)c=n});bs.forEach((b,n)=>b.classList.toggle('now',n===c))}
+rv.onended=()=>{rv.controls=false;rb.classList.remove('on');rv.load()}
+;(()=>{const a=$('#addr'),x='hello'+'@'+['korsunmusic','com'].join('.');a.textContent=x;a.href='mail'+'to:'+x})()
 // header + mobile menu
 const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40),{passive:true})
 $('#menu').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)}
