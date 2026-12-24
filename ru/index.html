@@ -296,7 +296,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
   </div>
   <div class="console rv" style="--i:4" role="group" aria-label="Плеер">
     <button class="round" id="master" aria-label="Слушать Arctic"><svg><use href="#play"/></svg></button>
-    <div class="np" aria-live="polite"><b>Arctic</b><span>Документальное кино</span></div>
+    <div class="np" aria-live="polite"><b>Arctic</b><span>Документальное кино (концепт)</span></div>
     <div class="bar" id="wave"><input type="range" min="0" max="1000" value="0" aria-label="Перемотка"></div>
     <span class="time" id="time">0:00</span>
     <div class="skip"><button id="prev" aria-label="Предыдущий трек"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 8 12l11 7Z"/></svg></button><button id="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l11 7-11 7Z"/></svg></button></div>
@@ -319,7 +319,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
     <video id="reelv" preload="none" playsinline controlsList="nodownload" poster="../forest/img/showreel.webp"><source src="../video/korsun-showreel-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="../video/korsun-showreel.mp4" type="video/mp4"></video>
     <button class="reel-go" aria-label="Смотреть шоурил"><span><svg><use href="#play"/></svg></span></button>
   </div>
-  <div class="chap rv" id="chap" style="--i:1"><button data-t="3.6"><small>0:03</small><b>Piano to Orchestra</b><em>Оркестровка</em></button><button data-t="23.2"><small>0:23</small><b>Chamber Strings</b><em>Для рекламы</em></button><button data-t="45.8"><small>0:45</small><b>Arctic</b><em>Музыка к документальному кино</em></button><button data-t="77.6"><small>1:17</small><b>Underskin</b><em>Музыка к игре</em></button><button data-t="105.4"><small>1:45</small><b>Drama</b><em>Драматическая музыка</em></button><button data-t="141.7"><small>2:21</small><b>Wintertale</b><em>Мандолина · Silent Soul</em></button><button data-t="171.5"><small>2:51</small><b>From the Depths</b><em>Мандолина</em></button><button data-t="200.3"><small>3:20</small><b>Flowers</b><em>Андерскор для кино</em></button></div>
+  <div class="chap rv" id="chap" style="--i:1"><button data-t="3.6"><small>0:03</small><b>Piano to Orchestra</b><em>Оркестровка</em></button><button data-t="23.2"><small>0:23</small><b>Chamber Strings</b><em>Для рекламы</em></button><button data-t="45.8"><small>0:45</small><b>Arctic</b><em>Документальное кино (концепт)</em></button><button data-t="77.6"><small>1:17</small><b>Underskin</b><em>Музыка к игре</em></button><button data-t="105.4"><small>1:45</small><b>Drama</b><em>Драматическая музыка</em></button><button data-t="141.7"><small>2:21</small><b>Wintertale</b><em>Мандолина · Silent Soul</em></button><button data-t="171.5"><small>2:51</small><b>From the Depths</b><em>Мандолина</em></button><button data-t="200.3"><small>3:20</small><b>Flowers</b><em>Андерскор для кино</em></button></div>
 </section>
 
 <section class="band to-forest" id="services">
@@ -448,7 +448,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
 
 <footer>
   <a href="#top"><img class="logo" src="../forest/img/KORSUN-Classic.svg" alt="KORSUN"></a>
-  <div class="links"><a href="https://open.spotify.com/artist/1Rs3lG1rNcX7fJ7GzVEPyG">Spotify</a><a href="https://music.apple.com/album/6827305152">Apple Music</a><a href="https://www.youtube.com/@mikekorsun">YouTube</a><a href="https://www.instagram.com/mikekorsun">Instagram</a><a href="https://korsunmusicschool.com">Музыкальная школа</a></div>
+  <div class="links"><a href="https://open.spotify.com/artist/1Rs3lG1rNcX7fJ7GzVEPyG">Spotify</a><a href="https://music.apple.com/album/6827305152">Apple Music</a><a href="https://www.youtube.com/@mikekorsun">YouTube</a><a href="https://www.instagram.com/mikekorsun">Instagram</a><a href="https://korsunmusicschool.com">Музыкальная школа</a><a href="/ru/working-together.html">Условия работы</a><a href="/ru/privacy.html">Конфиденциальность</a></div>
   <span><i style="font-family:var(--serif);font-size:16px;color:#CFC3AE">Превращаю жизнь в музыку и обратно.</i> &nbsp;© 2026 Михаил Корсун</span>
 </footer>
 
@@ -456,7 +456,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
 <script>
 document.body.classList.remove('no-js')
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const works=[['Arctic','Документальное кино','arctic','1:26'],['Flowers','Андерскор для кино','flowers','1:15'],['From the Depths','Мандолина · луп','depths','1:30'],['Wintertale','Мандолина · Silent Soul','wintertale','1:30'],['Underskin','Музыка для игры · меню','underskin','1:17']]
+const works=[['Arctic','Документальное кино (концепт)','arctic','1:26'],['Flowers','Андерскор для кино','flowers','1:15'],['From the Depths','Мандолина · луп','depths','1:30'],['Wintertale','Мандолина · Silent Soul','wintertale','1:30'],['Underskin','Музыка для игры · меню','underskin','1:17']]
 const m=new Audio();m.preload='none';let idx=0
 // waveform bars (decorative, deterministic)
 const wave=$('#wave');for(let k=0;k<64;k++){const i=document.createElement('i');i.style.height=(18+Math.abs(Math.sin(k*1.7)*Math.cos(k*.31))*82)+'%';wave.insertBefore(i,wave.lastElementChild)}
