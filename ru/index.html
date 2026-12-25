@@ -263,6 +263,35 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
 .chap button:hover b,.chap .now b,.chap .now small{color:var(--brass)}
 @media(max-width:760px){.chap{grid-template-columns:1fr 1fr}.chap b{font-size:19px}.reel{margin:0 -3%;border-radius:10px}}
 .addr{margin:22px 0 0;font:400 clamp(22px,2vw,30px) var(--serif)}.addr a{border-bottom:1px solid #D6B07C55}
+
+/* ---- Dynamics (Dec 2026) ---- */
+.credits{margin-top:30px;max-width:100%}.credits .belt{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.credits .cap{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.credits .track{display:flex;width:max-content;gap:0;animation:cred 46s linear infinite}
+.credits:hover .track{animation-play-state:paused}
+.credits .track span{font:italic 400 clamp(20px,1.9vw,28px)/1.2 var(--serif);color:#CFC6B7;white-space:nowrap;padding:0 28px;position:relative}
+.credits .track span:after{content:"";position:absolute;right:-3px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.55;transform:translateY(-50%)}
+.credits .track small{font:300 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-style:normal;margin-left:10px}
+@keyframes cred{to{transform:translateX(-50%)}}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--d)*65ms + 120ms)}
+h1.in .w>span{transform:none}
+.kicker.rv:before{content:"";display:inline-block;vertical-align:middle;height:1px;width:0;background:var(--brass);margin-right:0;transition:width .9s var(--ease) .15s,margin .9s var(--ease) .15s}
+.kicker.rv.in:before{width:28px;margin-right:12px}
+.tc{position:absolute;left:16px;top:14px;z-index:3;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--brass);background:#04090899;border:1px solid var(--hair2);border-radius:999px;padding:7px 11px 7px 24px;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tc:before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#8A847A}
+.tc.live:before{background:#c0392b;animation:tcb 1.2s steps(2) infinite}
+@keyframes tcb{50%{opacity:.2}}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:56px}.quotes:has(.quote:only-child){max-width:860px}
+.quote{position:relative;margin:0;padding:38px 34px 30px;border:1px solid var(--hair2);border-radius:14px;background:linear-gradient(160deg,#0A1513,#040908 70%)}
+.quote:before{content:"\201C";position:absolute;top:-6px;left:24px;font:400 110px/1 var(--serif);color:var(--brass);opacity:.35}
+.quote .stars{color:var(--brass);letter-spacing:.3em;font-size:13px}
+.quote blockquote{display:block;border:0;padding:0;max-width:none;grid-template-columns:none;margin:14px 0 0;font:italic 400 clamp(22px,2vw,30px)/1.35 var(--serif);color:var(--ink)}
+.quote .tr{margin:12px 0 0;color:var(--muted);font-size:14px}
+.quote figcaption{margin-top:22px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--dim);letter-spacing:.04em}
+.quote figcaption b{color:#CFC6B7;font-weight:400}
+@media(max-width:640px){.credits .track{animation-duration:32s}.quote{padding:32px 22px 24px}}
+@media(prefers-reduced-motion:reduce){.credits .track{animation:none;flex-wrap:wrap;width:auto}h1 .w>span{transform:none;transition:none}.tc.live:before{animation:none}}
 </style>
 </head>
 <body class="no-js">
@@ -307,7 +336,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
     <div class="rv" style="--i:3"><b>2018</b><span>первые заказы для кино, игр и медиа</span></div>
     <div class="rv" style="--i:4"><b>2020</b><span>первый трейлерный альбом на Amadea Music Productions</span></div>
   </div>
-  <p class="publishers rv" style="--i:5">Издаюсь на <em>Amadea Music Productions</em> · пишу для <em>Atom Music Audio</em></p>
+  <div class="credits rv" style="--i:5" aria-label="Музыка звучала в"><span class="cap">Музыка звучала в</span><div class="belt"><div class="track"><div style="display:flex"><span>Married at First Sight Australia</span><span>Farmer Wants a Wife</span><span>Love Triangle</span><span>NASCAR Race Hub<small>Fox Sports 1</small></span><span>Amadea Music Productions<small>издатель</small></span><span>Atom Music Audio<small>библиотека</small></span></div><div style="display:flex" aria-hidden="true"><span>Married at First Sight Australia</span><span>Farmer Wants a Wife</span><span>Love Triangle</span><span>NASCAR Race Hub<small>Fox Sports 1</small></span><span>Amadea Music Productions<small>издатель</small></span><span>Atom Music Audio<small>библиотека</small></span></div></div></div></div>
 </section>
 
 <section class="band" id="showreel">
@@ -428,6 +457,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:22px}
   </div>
 </section>
 
+<section class="band to-forest" id="voices"><div class="head"><div><span class="kicker rv">Клиенты</span><h2 class="rv" style="--i:1">Их <i>словами</i></h2></div><p class="lead rv" style="--i:2">Отзывы тех, для кого я писал, аранжировал и записывал музыку.</p></div><div class="quotes"><figure class="quote rv"><div class="stars" aria-label="5 из 5">★★★★★</div><blockquote>Great recording quality and performance. Very professional and easy to work with.</blockquote><p class="tr">Отличное качество записи и исполнения. Очень профессионально, работать легко.</p><figcaption><b>Клиент на Upwork</b> · запись мандолины, стемы · апрель 2026</figcaption></figure></div></section>
+
 <section class="contact" id="contact">
   <div class="contact-grid">
     <div>
@@ -491,6 +522,24 @@ all('#nav a').forEach(a=>a.onclick=()=>{$('#nav').classList.remove('open');$('#m
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null
 all('.rv,.frame').forEach(el=>io?io.observe(el):el.classList.add('in'))
 ;(function(){const m=document.getElementById('mail');if(!m)return;const go=()=>{m.href='mail'+'to:'+'hello'+'@'+['korsunmusic','com'].join('.')+'?subject='+encodeURIComponent('Project enquiry')};['mouseenter','focus','touchstart','click'].forEach(e=>m.addEventListener(e,go,{passive:true}))})()
+;(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* slogan: words rise one by one */
+var h=document.querySelector('.hero h1');
+if(h&&!rm){var d=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var w=document.createElement('span');w.className='w';var i=document.createElement('span');i.style.setProperty('--d',d++);i.textContent=t;w.appendChild(i);f.appendChild(w)});n.replaceChild(f,c)}else if(c.nodeType===1)walk(c)})})(h)}
+/* numbers count up once visible */
+var nums=[].slice.call(document.querySelectorAll('.trust b')).filter(function(b){return /^\d+\+?$/.test(b.textContent.trim())&&+b.textContent.replace('+','')<1900});
+if(nums.length&&!rm&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var b=e.target,end=+b.textContent.replace('+',''),plus=/\+/.test(b.textContent),t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600),v=Math.round(end*(1-Math.pow(1-p,3)));b.textContent=v+(plus?'+':'');if(p<1)requestAnimationFrame(st)}b.textContent='0'+(plus?'+':'');requestAnimationFrame(st)})},{threshold:.6});nums.forEach(function(b){o.observe(b)})}
+/* showreel timecode */
+var v=document.getElementById('reelv'),r=document.getElementById('reel');
+if(v&&r){var tc=document.createElement('span');tc.className='tc';tc.setAttribute('aria-hidden','true');r.appendChild(tc);
+function p2(x){return(x<10?'0':'')+x}
+function draw(){var s=v.currentTime||0,f=Math.floor((s%1)*25);tc.textContent='TC '+p2(Math.floor(s/3600))+':'+p2(Math.floor(s/60)%60)+':'+p2(Math.floor(s)%60)+':'+p2(f)}
+var raf=0;function loop(){draw();raf=requestAnimationFrame(loop)}
+v.addEventListener('play',function(){tc.classList.add('live');cancelAnimationFrame(raf);loop()});
+['pause','ended'].forEach(function(e){v.addEventListener(e,function(){tc.classList.remove('live');cancelAnimationFrame(raf);draw()})});
+v.addEventListener('seeked',draw);draw()}
+})();
 </script>
 </body>
 </html>
